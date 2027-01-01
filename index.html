@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MONOWA 여행 길찾기</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:24px;
+ background:#f5f5f5;
+ color:#222;
+ font-family:Arial,sans-serif;
+}
+main{
+ max-width:480px;margin:40px auto;
+ background:white;padding:26px;
+ border:1px solid #ddd;
+ border-radius:16px;
+}
+h1{font-size:23px;margin:0 0 24px}
+label{display:block;margin-bottom:10px}
+input{
+ width:100%;padding:15px;
+ font-size:16px;border:1px solid #bbb;
+ border-radius:8px;
+}
+small{color:#777}
+h2{font-size:20px}
+button{
+ width:100%;padding:15px;
+ background:#222;color:white;
+ border:0;border-radius:8px;
+ font-size:17px;cursor:pointer;
+}
+footer{
+ text-align:center;color:#777;
+ font-size:13px;margin-top:24px;
+ border-top:1px solid #ddd;
+ padding-top:18px;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>MONOWA 여행 길찾기</h1>
+<form id="route">
+<label for="origin">어디에서 출발하시나요?</label>
+<input id="origin" type="text"
+ placeholder="주소 또는 가까운 전철역"
+ required>
+<p><small>여행 목적지</small></p>
+<h2 id="destination"></h2>
+<button type="submit">대중교통 길찾기</button>
+</form>
+<p><small>구글지도에서 제공하는 참고용 교통 안내입니다.</small></p>
+<footer>MONOWA · 모노와의 생활연구소</footer>
+</main>
+<script>
+const params = new URLSearchParams(location.search);
+const destination = params.get("destination")
+ || "센트럴파크역, 인천광역시";
+
+document.getElementById("destination").textContent =
+ destination;
+
+document.getElementById("route").addEventListener(
+ "submit", function(e){
+ e.preventDefault();
+ const origin =
+ document.getElementById("origin").value.trim();
+ if(!origin) return;
+ const url = new URL("https://www.google.com/maps/dir/");
+ url.searchParams.set("api","1");
+ url.searchParams.set("origin",origin);
+ url.searchParams.set("destination",destination);
+ url.searchParams.set("travelmode","transit");
+ location.href = url.toString();
+});
+</script>
+</body>
+</html>
